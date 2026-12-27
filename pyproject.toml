@@ -1,0 +1,26 @@
+[project]
+name = "projeto-final-datapilot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "jeandbg", email = "jeandbg@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.1.2",
+    "plotly>=7.3.0",
+    "streamlit>=1.69.0",
+]
+
+[project.scripts]
+projeto-final-datapilot = "projeto_final_datapilot:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+]
