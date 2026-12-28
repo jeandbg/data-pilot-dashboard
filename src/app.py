@@ -79,16 +79,26 @@ def main():
     df = load_data()
 
     with st.sidebar:
-        st.subheader(":material/tune: Controle")
-        st.caption("Filtre a visualização")
-        categories = st.pills(
-            "Categorias",
-            sorted(df["categoria"].unique()),
-            selection_mode = "multi",
-            width = "stretch",
-            key = "categories"
+        page = st.radio(
+            "Menu",
+            ["Painel DataPilot", "Chatbot DataPilot"],
+            key="page",
         )
+        if page == "Painel DataPilot":
+            st.subheader(":material/tune: Controle")
+            st.caption("Filtre a visualização")
+            categories = st.pills(
+                "Categorias",
+                sorted(df["categoria"].unique()),
+                selection_mode = "multi",
+                width = "stretch",
+                key = "categories"
+            )
+
+    if page == "Chatbot DataPilot":
         data_chat()
+        return
+
     filtered_df = df[df['categoria'].isin(categories)] if categories else df
 
     data = monthly_revenue(filtered_df)
