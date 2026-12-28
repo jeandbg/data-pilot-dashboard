@@ -7,11 +7,18 @@
 # gráficos  - comparações e evolução
 # chat      - perguntas e explicações
 
+import os
+
 import plotly.express as px
 import streamlit as st
 import pandas as pd
+from dotenv import load_dotenv
+from openrouter import OpenRouter
 
-from src.llm import ask_openrouter
+from src.llm import (
+    ask_openrouter,
+    run_agent
+)
 from src.metrics import (
     average_ticket_value,
     monthly_revenue,
@@ -197,7 +204,13 @@ def data_chat():
 
         with st.chat_message("assistant", avatar=":material/robot_2:"):
             with st.spinner("Consultando os dados..."):
-                answer = ask_openrouter(question, load_data())
+                load_dotenv()
+                api_key = os.getenv("OPENROUTER_API_KEY")
+                if not api_key:
+                    answer = "Defina OPENROUTER_API_KEY para conversar com os dados."
+                else:
+                    with OpenRouter(api_key=api_key) as client:
+                        answer = run_agent(client, question, load_data())
             st.write(answer)
         messages.append({"role":"assistant", "content": answer, "avatar": ":material/robot_2:"})
 

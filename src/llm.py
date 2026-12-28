@@ -1,11 +1,16 @@
 import json                         #imports python
 import os
 from decimal import Decimal
-
+from typing import cast
+from collections.abc import Callable
 
 import pandas as pd                 #imports da minha aplicação
 from dotenv import load_dotenv          # biblioteca que preciso baixar - gerencia chave de API
 from openrouter import OpenRouter       # preciso baixar tbm
+from openrouter.components import (
+    ChatFunctionToolFunctionTypedDict,
+    ChatMessagesTypedDict
+)
 
 from src.metrics import (           # imports das funções que eu mesmo criei
     cancellation_rate,
@@ -49,7 +54,7 @@ TOOLS: list[ChatFunctionToolFunctionTypedDict] = [
 ]
 
 def execute_tool(name: str, df: pd.DataFrame) -> dict[str, object]:
-    tools: dict[str, callable[[], dict[str, object]]] = {
+    tools: dict[str, Callable[[], dict[str, object]]] = {
         "sales_summary": lambda: {                           # professor usou função lambda aqui pra definir as funções dentro da outra. 
             "completed_orders": len(completed_orders(df)),
             "total_revenue": float(total_revenue(df)),
@@ -78,7 +83,7 @@ def run_agent(client: OpenRouter, question: str, df: pd.DataFrame) -> str:
                 "a única fonte permitida."
 
             )
-        }
+        },
         {"role": "user", "content": question}
     ]
 
