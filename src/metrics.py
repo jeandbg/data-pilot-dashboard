@@ -41,7 +41,7 @@ def products_sold(df: pd.DataFrame) -> int:
 def unique_clients(df: pd.DataFrame) -> int:
     return completed_orders(df)['cliente_id'].nunique()
 
-def cancellation_fee(df: pd.DataFrame):
+def cancellation_rate(df: pd.DataFrame):
     total = df['pedido_id'].nunique()
     cancelled = df.loc[df['status'] == 'cancelado', 'pedido_id'].nunique()
     return (cancelled/total*100) if total else 0.0

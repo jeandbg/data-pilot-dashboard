@@ -22,8 +22,9 @@ print(df.info())
 
 print("\n")
 print("-"*50)
-# os dados que o professor coletou no preprocess estariam melhor descritos no df.info()
 
+# fiz modificações no código aqui, a apresentação dos dados estava muito 'compacta'
+# os dados que o professor coletou no preprocess estariam melhor descritos no df.info()
 
 # ===============================================
 # 2 . TRANSFORMAÇÃO (Transform / Data Prep)
